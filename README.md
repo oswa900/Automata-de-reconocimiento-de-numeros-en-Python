@@ -1,5 +1,7 @@
 # Autómata Finito Determinista (AFD) — Reconocimiento Numérico en Python
 
+[![CI](https://github.com/oswa900/Automata-de-reconocimiento-de-numeros-en-Python/actions/workflows/ci.yml/badge.svg)](https://github.com/oswa900/Automata-de-reconocimiento-de-numeros-en-Python/actions/workflows/ci.yml)
+
 Implementación profesional de un **Autómata Finito Determinista (AFD)** definido formalmente como $M = (Q, \Sigma, \delta, q_0, F)$ para reconocer, validar y clasificar expresiones numéricas en Python, acompañado de un **menú interactivo en consola**, trazabilidad paso a paso, escáner de texto y exportación de diagramas.
 
 ## Características
