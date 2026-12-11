@@ -66,13 +66,17 @@ def test_invalid_numbers(dfa: NumberDFA, text: str) -> None:
 
 
 def test_scan_text(dfa: NumberDFA) -> None:
-    matches = dfa.scan_text("Valores: 42, -3.14, 0xFF y error123")
-    assert len(matches) == 5
+    text = "Valores: 42, -3.14, 0xFF y error123"
+    matches = dfa.scan_text(text)
+    assert [m.lexeme for m in matches] == ["Valores", "42", "-3.14", "0xFF", "y", "error123"]
     assert matches[0].lexeme == "Valores"
     assert matches[0].result.accepted is False
     assert matches[1].result.number_type == NumberType.ENTERO
     assert matches[2].result.number_type == NumberType.DECIMAL
     assert matches[3].result.number_type == NumberType.HEXADECIMAL
+    assert matches[4].result.accepted is False
+    assert matches[5].result.accepted is False
+    assert matches[3].start == text.index("0xFF")
 
 
 def test_exports(dfa: NumberDFA) -> None:
